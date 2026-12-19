@@ -235,7 +235,12 @@ h2 {
 .scene-art {
   position: absolute;
   inset: 0;
-  transition: transform 0.6s ease;
+  animation: kenBurns 4.5s ease-out forwards;
+}
+
+@keyframes kenBurns {
+  0% { transform: scale(1.06) translate3d(0, 4px, 0); opacity: 0.7; }
+  100% { transform: scale(1.0) translate3d(0, 0, 0); opacity: 1; }
 }
 
 .scene-art svg {
