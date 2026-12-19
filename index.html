@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Always On. Always Human. — 30s WhatsApp AI Assistant Launch Film | Mrityunjai Gaur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="pulse-dot"></span>
+        <span>ID8NXT Creative Producer Take-Home</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#concept">Concept</a>
+        <a href="#player">30s Film Player</a>
+        <a href="#storyboard">Storyboard (8 Frames)</a>
+        <a href="#production">Production Plan</a>
+        <a href="#creator">Portfolio &amp; Credits</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="badge-row">
+        <span class="badge badge-emerald">30-Second Launch Film</span>
+        <span class="badge">Social Media (9:16) + Internal Launch (16:9)</span>
+        <span class="badge">Fortune 500 WhatsApp AI Assistant</span>
+      </div>
+      <h1>Always On. Always Human.</h1>
+      <p class="hero-sub">
+        A 30-second commercial &amp; internal launch film pitch, interactive 8-frame timed storyboard player, and generative-plus-live-action production plan by <strong>Mrityunjai Gaur</strong>.
+      </p>
+    </section>
+
+    <!-- One-Paragraph Concept -->
+    <section id="concept" class="container section-card">
+      <div class="section-header">
+        <span class="step-num">01</span>
+        <h2>One-Paragraph Concept</h2>
+      </div>
+      <p class="concept-text">
+        When a customer’s flight cancels, a payment fails, or an order stalls at 2:14 AM, waiting until 9 AM isn’t support—it’s friction.
+        <strong>“Always On. Always Human.”</strong> is a 30-second launch film for a Fortune 500 enterprise launching its 24/7 WhatsApp customer-support assistant, crafted for both external social feeds (9:16 cut-down) and internal global launch teams (16:9 master). Following everyday moments across time zones—from a stranded midnight traveler to a busy D2C founder and an empowered human support specialist—the film contrasts stressful “on-hold” silence with instant, empathetic resolution inside the WhatsApp thread people already use. The one thing viewers remember: <strong>enterprise support doesn’t sleep anymore—and for the first time, it feels effortless.</strong>
+      </p>
+    </section>
+
+    <!-- Interactive Timed Player -->
+    <section id="player" class="container section-card">
+      <div class="player-top">
+        <div class="section-header">
+          <span class="step-num">02</span>
+          <h2>Timed Browser Playback (30.0s)</h2>
+        </div>
+        <div class="player-modes">
+          <button id="mode-16-9" class="mode-btn active" type="button">16:9 Master</button>
+          <button id="mode-9-16" class="mode-btn" type="button">9:16 Social Cut-Down</button>
+          <button id="vo-toggle" class="mode-btn" type="button" title="Uses browser Speech Synthesis for VO preview">VO Audio: Off</button>
+        </div>
+      </div>
+
+      <div class="stage-wrapper">
+        <div id="stage-frame" class="stage aspect-16-9">
+          <!-- Dynamic Scene Layer -->
+          <div id="scene-art" class="scene-art"></div>
+
+          <!-- Cinematic Overlay -->
+          <div class="film-vignette"></div>
+
+          <!-- Top HUD -->
+          <div class="stage-hud-top">
+            <span id="hud-frame-tag" class="hud-pill">FRAME 01 / 08</span>
+            <span id="hud-shot-type" class="hud-pill hud-muted">WIDE · 00:00 – 00:03</span>
+          </div>
+
+          <!-- On-Screen Super / Kinetic Caption -->
+          <div class="stage-caption-wrap">
+            <div id="stage-super" class="stage-super"></div>
+            <div id="stage-vo" class="stage-vo"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playback Controls -->
+      <div class="controls-bar">
+        <div class="controls-left">
+          <button id="btn-play" class="btn-primary" type="button">Play 30s Film</button>
+          <button id="btn-restart" class="btn-secondary" type="button">Restart</button>
+          <span id="timecode" class="timecode">00:00.0 / 00:30.0</span>
+        </div>
+        <div class="controls-right">
+          <button id="btn-prev" class="btn-icon" type="button" title="Previous Frame">&larr; Prev</button>
+          <button id="btn-next" class="btn-icon" type="button" title="Next Frame">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Interactive Timeline Scrubber -->
+      <div class="timeline-track" id="timeline-track" role="slider" aria-label="Film timeline" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
+        <div id="timeline-progress" class="timeline-progress"></div>
+        <div id="timeline-markers" class="timeline-markers"></div>
+      </div>
+    </section>
+
+    <!-- 8-Frame Storyboard Grid -->
+    <section id="storyboard" class="container section-card">
+      <div class="section-header">
+        <span class="step-num">03</span>
+        <h2>Storyboard Breakdown (8 Frames · 30 Seconds)</h2>
+      </div>
+      <p class="section-desc">Click any frame below to jump the timed player directly to that beat.</p>
+      <div id="storyboard-grid" class="storyboard-grid"></div>
+    </section>
+
+    <!-- Production Plan (Stretch) -->
+    <section id="production" class="container section-card">
+      <div class="section-header">
+        <span class="step-num">04</span>
+        <h2>Production Plan &amp; AI Tool Stack</h2>
+      </div>
+      <div class="prod-grid">
+        <div class="prod-box">
+          <h3>What We Shoot Live-Action</h3>
+          <ul>
+            <li><strong>Frames 1, 3, 4 &amp; 5 (Human Anchors):</strong> Real actors at an airport gate, a D2C studio, and a support desk. Authentic micro-expressions (relief, natural thumb taps, eye contact) build trust for a Fortune 500 audience and prevent the "AI uncanny valley."</li>
+            <li><strong>Lighting &amp; Color Anchor:</strong> Cool tungsten/blue for the "before" friction state, shifting to warm amber + WhatsApp emerald key light when resolved.</li>
+          </ul>
+        </div>
+        <div class="prod-box">
+          <h3>What We Generate with AI</h3>
+          <ul>
+            <li><strong>Frames 2, 6, 7 &amp; 8 (Scale &amp; Motion):</strong> Macro phone-tap transition, 3-city global montage (Tokyo/London/Mumbai), 3D glassmorphism data waves, and glowing emblem end-card.</li>
+            <li><strong>Tool Stack:</strong> Midjourney (lookdev), Runway ML Gen-3 / Kling (camera motion), Higgsfield AI &amp; Sora (cinematic B-roll), ElevenLabs (VO), CapCut Pro &amp; Canva Pro (kinetic captions &amp; 9:16 social cut-down).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creator Portfolio & Credits -->
+    <section id="creator" class="container section-card creator-card">
+      <div class="section-header">
+        <span class="step-num">05</span>
+        <h2>Created By Mrityunjai Gaur</h2>
+      </div>
+      <p class="section-desc">
+        Performance Creative Designer, Short-Form Video Editor &amp; AI Content Producer (2+ yrs). Brand collaborations include <strong>Bella Vita</strong>, <strong>Beast Life Protein</strong>, <strong>Shaadi.com</strong>, <strong>Pears Soap</strong>, and <strong>Zingbus</strong>.
+      </p>
+      <div class="portfolio-links">
+        <a class="plink" href="https://mrityunjaivlogs.my.canva.site/" target="_blank" rel="noopener noreferrer">Canva Portfolio</a>
+        <a class="plink" href="https://www.instagram.com/mrityunjai_vlogs/" target="_blank" rel="noopener noreferrer">Instagram Reels (200K+)</a>
+        <a class="plink" href="https://www.youtube.com/@ApkaMrityunjai" target="_blank" rel="noopener noreferrer">YouTube Shorts (22K+)</a>
+        <a class="plink" href="https://www.linkedin.com/in/mrityunjai03" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>Built for ID8NXT Creative Producer Take-Home · mrityunjaigaur03@gmail.com</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
