@@ -5,251 +5,202 @@ const FRAMES = [
     id: 1,
     start: 0,
     end: 3,
+    mood: "tension",
     shot: "WIDE · 00:00 – 00:03",
     title: "The 2:14 AM Problem",
     superText: "2:14 AM · FLIGHT CANCELLED · HOLD TIME: 47 MINS",
     vo: "Problems don’t wait for business hours.",
     notes: "Moody cool-blue airport gate; tired traveler staring at a glowing 'On Hold' phone screen.",
-    renderArt: () => `
-      <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#050d1a"/>
-            <stop offset="60%" stop-color="#0b1d36"/>
-            <stop offset="100%" stop-color="#07111f"/>
-          </linearGradient>
-          <radialGradient id="g1glow" cx="50%" cy="45%" r="40%">
-            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.25"/>
-            <stop offset="100%" stop-color="#050d1a" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect width="800" height="450" fill="url(#g1)"/>
-        <rect width="800" height="450" fill="url(#g1glow)"/>
-        <g opacity="0.14" stroke="#93c5fd" stroke-width="1">
-          <line x1="80" y1="0" x2="80" y2="450"/><line x1="220" y1="0" x2="220" y2="450"/>
-          <line x1="580" y1="0" x2="580" y2="450"/><line x1="720" y1="0" x2="720" y2="450"/>
-          <line x1="120" y1="20" x2="95" y2="140"/><line x1="650" y1="40" x2="625" y2="180"/>
-        </g>
-        <!-- Departures board -->
-        <rect x="60" y="55" width="190" height="72" rx="8" fill="#091526" stroke="#1e3a5f"/>
-        <text x="76" y="80" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">GATE B14 · 02:14 AM</text>
-        <text x="76" y="102" fill="#f87171" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">FLIGHT LH402: CANCELLED</text>
-        <!-- Smartphone -->
-        <rect x="330" y="75" width="140" height="255" rx="22" fill="#070d18" stroke="#334155" stroke-width="2.5"/>
-        <rect x="342" y="92" width="116" height="220" rx="14" fill="#0d1626"/>
-        <circle cx="400" cy="160" r="28" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-dasharray="120 55"/>
-        <text x="400" y="164" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">47:12</text>
-        <text x="400" y="212" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="11" font-weight="600">ON HOLD</text>
-        <text x="400" y="230" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="9">Please wait for an agent...</text>
-        <rect x="366" y="256" width="68" height="24" rx="12" fill="#dc2626"/>
-        <text x="400" y="272" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="9" font-weight="700">END CALL</text>
-      </svg>`
+    renderHTML: () => `
+      <div class="mg-scene">
+        <div class="mg-glass" style="padding:16px 18px; max-width:230px;">
+          <div class="mg-badge-red">GATE B14 · 02:14 AM</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;margin:10px 0 4px;">Flight LH402 Cancelled</div>
+          <div style="font-size:0.78rem;color:#94a3b8;">Rainy terminal. Support desk closed until 09:00 AM.</div>
+        </div>
+        <div class="mg-phone">
+          <div class="mg-phone-top"><span>02:14</span><span>5G · 12%</span></div>
+          <div class="mg-call-ring">47:12</div>
+          <div style="text-align:center;">
+            <div style="font-weight:700;font-size:0.9rem;">ON HOLD</div>
+            <div style="font-size:0.72rem;color:#94a3b8;margin-top:3px;">Next agent in 47 mins...</div>
+          </div>
+        </div>
+      </div>`
   },
   {
     id: 2,
     start: 3,
     end: 6,
+    mood: "shift",
     shot: "MACRO · 00:03 – 00:06",
     title: "The Scroll-Stopping Shift",
     superText: "NO QUEUES. JUST MESSAGE.",
     vo: "So why should your support?",
     notes: "Macro close-up of thumb tapping a glowing WhatsApp emerald notification; warm green rim light.",
-    renderArt: () => `
-      <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="g2" cx="50%" cy="48%" r="52%">
-            <stop offset="0%" stop-color="#25d366" stop-opacity="0.38"/>
-            <stop offset="55%" stop-color="#0b2419" stop-opacity="0.9"/>
-            <stop offset="100%" stop-color="#040806" stop-opacity="1"/>
-          </radialGradient>
-        </defs>
-        <rect width="800" height="450" fill="url(#g2)"/>
-        <circle cx="400" cy="205" r="105" fill="none" stroke="#25d366" stroke-width="1.5" opacity="0.5"/>
-        <circle cx="400" cy="205" r="155" fill="none" stroke="#25d366" stroke-width="1" opacity="0.25"/>
-        <circle cx="400" cy="205" r="205" fill="none" stroke="#25d366" stroke-width="1" opacity="0.12"/>
-        <!-- Notification Card -->
-        <rect x="205" y="150" width="390" height="104" rx="20" fill="#0c1b14" stroke="#25d366" stroke-width="2.2"/>
-        <circle cx="256" cy="202" r="24" fill="#25d366"/>
-        <path d="M248 202 l5 5 l11 -12" fill="none" stroke="#04130a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="296" y="186" fill="#7ef2a9" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">WHATSAPP · 24/7 ASSISTANT</text>
-        <text x="296" y="208" fill="#ffffff" font-family="Inter, sans-serif" font-size="14" font-weight="700">Need help with Flight LH402?</text>
-        <text x="296" y="228" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Tap to rebook in 10 seconds →</text>
-      </svg>`
+    renderHTML: () => `
+      <div class="mg-scene">
+        <div class="mg-glass mg-notif">
+          <div class="mg-wa-icon">WA</div>
+          <div>
+            <div class="mg-badge-green">WHATSAPP · 24/7 ENTERPRISE</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.08rem;margin-top:6px;">Need help with Flight LH402?</div>
+            <div style="font-size:0.78rem;color:#94a3b8;margin-top:2px;">Tap to rebook in 10 seconds · Zero hold time &rarr;</div>
+          </div>
+        </div>
+      </div>`
   },
   {
     id: 3,
     start: 6,
     end: 10,
+    mood: "emerald",
     shot: "OTS · 00:06 – 00:10",
     title: "Instant Context & Rebooking",
     superText: "REPLIED IN 1.2s · 3 FLIGHT OPTIONS READY",
     vo: "Meet your 24/7 WhatsApp assistant—fluent in context, not scripts.",
     notes: "Over-the-shoulder shot: messy message sent, assistant replies in 1.2s with 3 rebooking cards.",
-    renderArt: () => `
-      <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-        <rect width="800" height="450" fill="#06100d"/>
-        <rect x="225" y="40" width="350" height="360" rx="24" fill="#0b1713" stroke="#25d366" stroke-width="2"/>
-        <!-- Header -->
-        <rect x="225" y="40" width="350" height="48" rx="24" fill="#10251d"/>
-        <circle cx="258" cy="64" r="13" fill="#25d366"/>
-        <text x="280" y="62" fill="#fff" font-family="Inter, sans-serif" font-size="12" font-weight="700">Aura Enterprise Support</text>
-        <text x="280" y="75" fill="#7ef2a9" font-family="JetBrains Mono, monospace" font-size="9">● Online · AI + Human</text>
-        <!-- User Bubble -->
-        <rect x="305" y="104" width="245" height="40" rx="12" fill="#1e293b"/>
-        <text x="320" y="128" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11">Flight cancelled at 2AM, need rebooking ASAP</text>
-        <!-- AI Reply -->
-        <rect x="248" y="156" width="265" height="52" rx="12" fill="#123525" stroke="#25d366" stroke-width="1"/>
-        <text x="262" y="177" fill="#fff" font-family="Inter, sans-serif" font-size="11" font-weight="600">Got it! Here are 3 instant morning options</text>
-        <text x="262" y="195" fill="#7ef2a9" font-family="JetBrains Mono, monospace" font-size="9.5">Replied in 1.2s · Zero fees</text>
-        <!-- Option Cards -->
-        <rect x="248" y="220" width="265" height="42" rx="10" fill="#14231d" stroke="#25d366" stroke-width="1.2"/>
-        <text x="264" y="245" fill="#fff" font-family="Inter, sans-serif" font-size="11" font-weight="600">06:15 AM · Direct · Seat 12A</text>
-        <circle cx="490" cy="241" r="10" fill="#25d366"/>
-        <path d="M486 241 l3 3 l5 -6" fill="none" stroke="#04130a" stroke-width="2" stroke-linecap="round"/>
-        <rect x="248" y="272" width="265" height="42" rx="10" fill="#131f1a"/>
-        <text x="264" y="297" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11">07:40 AM · Direct · Seat 8C</text>
-      </svg>`
+    renderHTML: () => `
+      <div class="mg-scene">
+        <div class="mg-glass mg-chat-window">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:8px;">
+            <strong style="font-size:0.84rem;">Aura Enterprise Support</strong>
+            <span class="mg-badge-green">Online · 1.2s</span>
+          </div>
+          <div class="mg-bubble-user">Flight cancelled at 2AM, need earliest direct flight ASAP</div>
+          <div class="mg-bubble-ai">On it! Found 3 zero-fee direct rebooking options for your booking #LH402:</div>
+          <div class="mg-option-row">
+            <div class="mg-option-chip"><strong>06:15 AM</strong><br/>Direct · Seat 12A ✓</div>
+            <div class="mg-option-chip"><strong>07:40 AM</strong><br/>Direct · Seat 8C</div>
+          </div>
+        </div>
+      </div>`
   },
   {
     id: 4,
     start: 10,
     end: 14,
+    mood: "warm",
     shot: "SPLIT · 00:10 – 00:14",
     title: "One-Tap Resolution",
     superText: "ORDERS · REFUNDS · BOOKINGS IN ONE THREAD",
     vo: "From order tracking to instant rebooking, resolved in one thread.",
     notes: "Split-screen: D2C founder in sunlit studio on left; instant WhatsApp confirmation badge on right.",
-    renderArt: () => `
-      <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="450" fill="#18120a"/>
-        <rect x="400" width="400" height="450" fill="#071611"/>
-        <line x1="400" y1="0" x2="400" y2="450" stroke="#25d366" stroke-width="2.5"/>
-        <!-- Left Studio Scene -->
-        <circle cx="200" cy="195" r="115" fill="#f59e0b" opacity="0.14"/>
-        <rect x="115" y="135" width="170" height="120" rx="14" fill="#261c0f" stroke="#f59e0b" stroke-width="1.8"/>
-        <text x="200" y="185" text-anchor="middle" fill="#fde68a" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">D2C BRAND STUDIO</text>
-        <text x="200" y="208" text-anchor="middle" fill="#d97706" font-family="JetBrains Mono, monospace" font-size="11">ORDER #4092 · TRACKING</text>
-        <!-- Right Confirmation -->
-        <rect x="465" y="115" width="270" height="180" rx="18" fill="#0d2119" stroke="#25d366" stroke-width="2"/>
-        <circle cx="600" cy="175" r="34" fill="#25d366" opacity="0.2" stroke="#25d366" stroke-width="2.5"/>
-        <path d="M585 175 l10 10 l22 -22" fill="none" stroke="#7ef2a9" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="600" y="236" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">REFUND &amp; REBOOKING</text>
-        <text x="600" y="258" text-anchor="middle" fill="#7ef2a9" font-family="JetBrains Mono, monospace" font-size="11">CONFIRMED IN 1 TAP ✓</text>
-      </svg>`
+    renderHTML: () => `
+      <div class="mg-scene">
+        <div class="mg-split">
+          <div class="mg-glass" style="padding:18px;">
+            <div class="mg-badge-green" style="border-color:rgba(245,158,11,0.45);color:#fde68a;background:rgba(245,158,11,0.14);">LIVE ACTION · STUDIO</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;margin-top:10px;">Order &amp; Logistics</div>
+            <div style="font-size:0.78rem;color:#cbd5e1;margin-top:4px;">Founder &amp; customer resolve tracking &amp; returns directly in chat.</div>
+          </div>
+          <div class="mg-glass" style="padding:18px;border-color:rgba(37,211,102,0.45);">
+            <div class="mg-badge-green">CONFIRMED IN 1 TAP ✓</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;margin-top:10px;">Refund #4092 Sent</div>
+            <div style="font-size:0.78rem;color:#86efac;margin-top:4px;">Boarding pass &amp; receipt delivered in thread.</div>
+          </div>
+        </div>
+      </div>`
   },
   {
     id: 5,
     start: 14,
     end: 18,
+    mood: "cyan",
     shot: "MEDIUM · 00:14 – 00:18",
     title: "Seamless Human Handoff",
     superText: "AI SUMMARIZED · ZERO REPEAT EXPLAINING",
     vo: "Complex cases? Handed to your team with full context—zero repeat explaining.",
     notes: "Support specialist at clean desk receives an AI-summarized VIP ticket card on monitor.",
-    renderArt: () => `
-      <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-        <rect width="800" height="450" fill="#080f16"/>
-        <rect x="135" y="65" width="530" height="285" rx="16" fill="#0e1822" stroke="#38bdf8" stroke-width="2"/>
-        <rect x="135" y="65" width="530" height="42" rx="16" fill="#132230"/>
-        <text x="160" y="91" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">VIP HANDOFF · TICKET #9941</text>
-        <text x="640" y="91" text-anchor="end" fill="#7ef2a9" font-family="JetBrains Mono, monospace" font-size="11">CONTEXT: 100%</text>
-        <!-- Summary lines -->
-        <text x="165" y="138" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">AI Summary Ready for Specialist</text>
-        <rect x="165" y="156" width="470" height="58" rx="10" fill="#13202c" stroke="#1e3a5f"/>
-        <text x="182" y="180" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">• Customer verified via WhatsApp · Flight LH402 cancelled</text>
-        <text x="182" y="199" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="11.5">• Needs multi-leg corporate approval + hotel voucher</text>
-        <rect x="165" y="232" width="180" height="38" rx="8" fill="#25d366"/>
-        <text x="255" y="256" text-anchor="middle" fill="#04130a" font-family="Inter, sans-serif" font-size="12" font-weight="700">APPROVE IN 1 CLICK</text>
-      </svg>`
+    renderHTML: () => `
+      <div class="mg-scene">
+        <div class="mg-glass" style="width:min(540px,95%);padding:18px 20px;border-color:rgba(56,189,248,0.4);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span class="mg-badge-green" style="border-color:rgba(56,189,248,0.45);color:#7dd3fc;background:rgba(56,189,248,0.14);">VIP HANDOFF · TICKET #9941</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#4ade80;">CONTEXT: 100%</span>
+          </div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;">AI Summary Ready for Human Specialist</div>
+          <div style="font-size:0.78rem;color:#cbd5e1;margin-top:6px;">• Verified via WhatsApp · Multi-leg corporate itinerary + hotel voucher pre-approved.</div>
+        </div>
+      </div>`
   },
   {
     id: 6,
     start: 18,
     end: 22,
+    mood: "global",
     shot: "MONTAGE · 00:18 – 00:22",
     title: "Global Scale Across Time Zones",
     superText: "TOKYO NIGHT · LONDON MORNING · MUMBAI EVENING",
     vo: "One assistant. Every time zone. Every language.",
     notes: "Fast 3-panel cinematic montage across Tokyo, London, and Mumbai—all resolving in WhatsApp.",
-    renderArt: () => `
-      <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" width="264" height="450" fill="#120921"/>
-        <rect x="268" width="264" height="450" fill="#091822"/>
-        <rect x="536" width="264" height="450" fill="#1c1109"/>
-        <!-- Tokyo -->
-        <circle cx="132" cy="155" r="55" fill="#ec4899" opacity="0.28"/>
-        <rect x="55" y="210" width="154" height="58" rx="12" fill="#1d1130" stroke="#ec4899"/>
-        <text x="132" y="235" text-anchor="middle" fill="#f9a8d4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">TOKYO · 02:14 AM</text>
-        <text x="132" y="253" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="10">日本語 · Resolved ✓</text>
-        <!-- London -->
-        <circle cx="400" cy="155" r="55" fill="#38bdf8" opacity="0.28"/>
-        <rect x="323" y="210" width="154" height="58" rx="12" fill="#0f2330" stroke="#38bdf8"/>
-        <text x="400" y="235" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">LONDON · 08:30 AM</text>
-        <text x="400" y="253" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="10">English · Resolved ✓</text>
-        <!-- Mumbai -->
-        <circle cx="668" cy="155" r="55" fill="#f59e0b" opacity="0.28"/>
-        <rect x="591" y="210" width="154" height="58" rx="12" fill="#291a0d" stroke="#f59e0b"/>
-        <text x="668" y="235" text-anchor="middle" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">MUMBAI · 06:45 PM</text>
-        <text x="668" y="253" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="10">Hinglish · Resolved ✓</text>
-      </svg>`
+    renderHTML: () => `
+      <div class="mg-scene">
+        <div class="mg-trio">
+          <div class="mg-glass mg-city-card" style="border-color:rgba(236,72,153,0.4);">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#f9a8d4;">TOKYO · 02:14 AM</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;margin:8px 0 4px;">日本語</div>
+            <div class="mg-badge-green">Resolved ✓</div>
+          </div>
+          <div class="mg-glass mg-city-card" style="border-color:rgba(56,189,248,0.4);">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#7dd3fc;">LONDON · 08:30 AM</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;margin:8px 0 4px;">English</div>
+            <div class="mg-badge-green">Resolved ✓</div>
+          </div>
+          <div class="mg-glass mg-city-card" style="border-color:rgba(245,158,11,0.4);">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:#fcd34d;">MUMBAI · 06:45 PM</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;margin:8px 0 4px;">Hinglish</div>
+            <div class="mg-badge-green">Resolved ✓</div>
+          </div>
+        </div>
+      </div>`
   },
   {
     id: 7,
     start: 22,
     end: 26,
+    mood: "emerald",
     shot: "GRAPHICS · 00:22 – 00:26",
     title: "Enterprise Proof & Impact",
     superText: "0s HOLD TIME · 24/7 RESOLUTION · 94% CSAT",
     vo: "Enterprise speed that still feels human.",
     notes: "Dark obsidian & emerald glassmorphism telemetry wave with bold performance metrics.",
-    renderArt: () => `
-      <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#25d366" stop-opacity="0.32"/>
-            <stop offset="100%" stop-color="#25d366" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <rect width="800" height="450" fill="#060c0f"/>
-        <path d="M0 310 Q 200 210 400 265 T 800 175 L 800 450 L 0 450 Z" fill="url(#waveFill)"/>
-        <path d="M0 310 Q 200 210 400 265 T 800 175" fill="none" stroke="#25d366" stroke-width="3.5"/>
-        <!-- Metric Card 1 -->
-        <rect x="115" y="108" width="175" height="106" rx="14" fill="#0d1915" stroke="#25d366" stroke-width="1.8"/>
-        <text x="202" y="156" text-anchor="middle" fill="#25d366" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="700">0s</text>
-        <text x="202" y="184" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">AVERAGE HOLD TIME</text>
-        <!-- Metric Card 2 -->
-        <rect x="312" y="108" width="175" height="106" rx="14" fill="#0d1721" stroke="#38bdf8" stroke-width="1.8"/>
-        <text x="400" y="156" text-anchor="middle" fill="#38bdf8" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="700">24/7</text>
-        <text x="400" y="184" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">INSTANT RESOLUTION</text>
-        <!-- Metric Card 3 -->
-        <rect x="510" y="108" width="175" height="106" rx="14" fill="#0d1915" stroke="#25d366" stroke-width="1.8"/>
-        <text x="597" y="156" text-anchor="middle" fill="#7ef2a9" font-family="Space Grotesk, sans-serif" font-size="34" font-weight="700">94%</text>
-        <text x="597" y="184" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">CUSTOMER CSAT</text>
-      </svg>`
+    renderHTML: () => `
+      <div class="mg-scene">
+        <div class="mg-metrics-row">
+          <div class="mg-glass mg-metric-card">
+            <div class="mg-metric-val">0s</div>
+            <div class="mg-metric-lbl">AVG HOLD TIME</div>
+          </div>
+          <div class="mg-glass mg-metric-card" style="border-color:rgba(56,189,248,0.4);">
+            <div class="mg-metric-val" style="color:#38bdf8;">24/7</div>
+            <div class="mg-metric-lbl">RESOLUTION</div>
+          </div>
+          <div class="mg-glass mg-metric-card">
+            <div class="mg-metric-val">94%</div>
+            <div class="mg-metric-lbl">CUSTOMER CSAT</div>
+          </div>
+        </div>
+      </div>`
   },
   {
     id: 8,
     start: 26,
     end: 30,
+    mood: "emerald",
     shot: "END CARD · 00:26 – 00:30",
     title: "Always On. Always Human.",
     superText: "ALWAYS ON. ALWAYS HUMAN.",
     vo: "Support, right where your customers already are.",
     notes: "Minimalist obsidian end-card with pulsing emerald chat-sparkle mark and brand lockup.",
-    renderArt: () => `
-      <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="g8" cx="50%" cy="44%" r="50%">
-            <stop offset="0%" stop-color="#25d366" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#05080a" stop-opacity="1"/>
-          </radialGradient>
-        </defs>
-        <rect width="800" height="450" fill="url(#g8)"/>
-        <circle cx="400" cy="175" r="58" fill="#0b1a14" stroke="#25d366" stroke-width="3"/>
-        <path d="M400 138 L411 164 L437 175 L411 186 L400 212 L389 186 L363 175 L389 164 Z" fill="#25d366"/>
-        <text x="400" y="264" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">AURA · WHATSAPP AI</text>
-        <text x="400" y="288" text-anchor="middle" fill="#7ef2a9" font-family="JetBrains Mono, monospace" font-size="11">FORTUNE 500 ENTERPRISE LAUNCH</text>
-      </svg>`
+    renderHTML: () => `
+      <div class="mg-scene">
+        <div class="mg-glass" style="padding:26px 36px;text-align:center;border-color:rgba(37,211,102,0.5);box-shadow:0 0 80px rgba(37,211,102,0.2);">
+          <div class="mg-wa-icon" style="margin:0 auto 12px;width:54px;height:54px;font-size:1.3rem;">✦</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:1.45rem;font-weight:700;letter-spacing:0.04em;">AURA · WHATSAPP AI</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:#86efac;margin-top:6px;">FORTUNE 500 ENTERPRISE LAUNCH</div>
+        </div>
+      </div>`
   }
 ];
 
@@ -258,8 +209,11 @@ let isPlaying = false;
 let lastTick = null;
 let activeFrameId = null;
 let voEnabled = false;
+let currentMood = "tension";
 
 const stageFrame = document.getElementById("stage-frame");
+const bgCanvas = document.getElementById("bg-canvas");
+const ctx = bgCanvas.getContext("2d");
 const sceneArt = document.getElementById("scene-art");
 const hudFrameTag = document.getElementById("hud-frame-tag");
 const hudShotType = document.getElementById("hud-shot-type");
@@ -277,6 +231,65 @@ const btnNext = document.getElementById("btn-next");
 const mode169 = document.getElementById("mode-16-9");
 const mode916 = document.getElementById("mode-9-16");
 const voToggle = document.getElementById("vo-toggle");
+
+// Atmospheric bokeh particles for 60fps Canvas backdrop
+const orbs = Array.from({ length: 24 }, (_, i) => ({
+  x: (i * 73) % 100,
+  y: (i * 41) % 100,
+  r: 18 + (i % 5) * 14,
+  vx: ((i % 2 === 0 ? 1 : -1) * (0.012 + (i % 4) * 0.006)),
+  vy: ((i % 3 === 0 ? 1 : -1) * (0.008 + (i % 3) * 0.005))
+}));
+
+function drawBackdrop(tSec) {
+  const w = (bgCanvas.width = stageFrame.clientWidth || 800);
+  const h = (bgCanvas.height = stageFrame.clientHeight || 450);
+
+  const palettes = {
+    tension: ["#050d1a", "#0b1e38", "rgba(239,68,68,0.16)", "rgba(59,130,246,0.18)"],
+    shift: ["#040b08", "#0c271c", "rgba(37,211,102,0.22)", "rgba(16,185,129,0.16)"],
+    emerald: ["#050c09", "#0c2218", "rgba(37,211,102,0.20)", "rgba(56,189,248,0.14)"],
+    warm: ["#140e06", "#0b1d15", "rgba(245,158,11,0.18)", "rgba(37,211,102,0.16)"],
+    cyan: ["#060e16", "#0d1f2d", "rgba(56,189,248,0.20)", "rgba(37,211,102,0.14)"],
+    global: ["#0d0818", "#121726", "rgba(236,72,153,0.16)", "rgba(56,189,248,0.16)"]
+  };
+  const [c1, c2, o1, o2] = palettes[currentMood] || palettes.emerald;
+
+  const grad = ctx.createLinearGradient(0, 0, w, h);
+  grad.addColorStop(0, c1);
+  grad.addColorStop(1, c2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  orbs.forEach((o, idx) => {
+    o.x = (o.x + o.vx + 100) % 100;
+    o.y = (o.y + o.vy + 100) % 100;
+    const cx = (o.x / 100) * w;
+    const cy = (o.y / 100) * h;
+    const rg = ctx.createRadialGradient(cx, cy, 0, cx, cy, o.r * 2.2);
+    rg.addColorStop(0, idx % 2 === 0 ? o1 : o2);
+    rg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    ctx.arc(cx, cy, o.r * 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Subtle horizontal anamorphic light sweep
+  const sweepX = ((tSec * 90) % (w + 300)) - 150;
+  const lg = ctx.createLinearGradient(sweepX - 120, 0, sweepX + 120, 0);
+  lg.addColorStop(0, "rgba(255,255,255,0)");
+  lg.addColorStop(0.5, "rgba(255,255,255,0.035)");
+  lg.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = lg;
+  ctx.fillRect(0, 0, w, h);
+}
+
+function animateCanvas(ts) {
+  drawBackdrop(ts / 1000);
+  requestAnimationFrame(animateCanvas);
+}
+requestAnimationFrame(animateCanvas);
 
 function speakVO(text) {
   if (!voEnabled || !("speechSynthesis" in window)) return;
@@ -299,6 +312,7 @@ function formatTime(sec) {
 
 function renderState() {
   const frame = getFrameAt(currentTime);
+  currentMood = frame.mood;
   timecodeEl.textContent = `${formatTime(currentTime)} / 00:30.0`;
   timelineProgress.style.width = `${(currentTime / TOTAL_DURATION) * 100}%`;
   timelineTrack.setAttribute("aria-valuenow", currentTime.toFixed(1));
@@ -308,7 +322,7 @@ function renderState() {
     sceneArt.style.animation = "none";
     void sceneArt.offsetWidth;
     sceneArt.style.animation = "";
-    sceneArt.innerHTML = frame.renderArt();
+    sceneArt.innerHTML = frame.renderHTML();
     hudFrameTag.textContent = `FRAME 0${frame.id} / 08`;
     hudShotType.textContent = frame.shot;
     stageSuper.textContent = frame.superText;
@@ -377,7 +391,9 @@ FRAMES.forEach((f) => {
   card.className = "sb-card";
   card.dataset.id = String(f.id);
   card.innerHTML = `
-    <div class="sb-thumb">${f.renderArt()}</div>
+    <div class="sb-thumb">
+      <div class="sb-mini-badge">${f.superText}</div>
+    </div>
     <div class="sb-body">
       <div class="sb-meta"><span>FRAME 0${f.id}</span><span>${f.start}s – ${f.end}s</span></div>
       <div class="sb-title">${f.title}</div>
